@@ -1,0 +1,15 @@
+<h2 mat-dialog-title>Source Code</h2>
+
+<mat-dialog-content>
+  <code-editor
+    [value]="initialCode"
+    [extensions]="extensions"
+    [lineWrapping]="true"
+    (change)="currentCode = $event"
+  />
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Cancel</button>
+  <button mat-flat-button (click)="apply()">Apply</button>
+</mat-dialog-actions>

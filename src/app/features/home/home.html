@@ -1,0 +1,15 @@
+<section class="home">
+  <h1>Welcome</h1>
+
+  <app-editor [settings]="editorSettings()" [formControl]="editorControl" />
+
+  @if (htmlResult()) {
+    <div class="result">
+      <h2 class="result__title">Rendered HTML</h2>
+      <div class="result__preview" [innerHTML]="htmlResult()"></div>
+
+      <h2 class="result__title">HTML Source</h2>
+      <pre class="result__source"><code>{{ htmlSource() }}</code></pre>
+    </div>
+  }
+</section>

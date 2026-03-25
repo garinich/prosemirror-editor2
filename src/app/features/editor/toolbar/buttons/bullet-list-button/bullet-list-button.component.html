@@ -1,0 +1,81 @@
+<button
+  #trigger
+  class="bullet-trigger"
+  type="button"
+  title="Bullet List"
+  [class.bullet-trigger--active]="isActive()"
+  [disabled]="disabled()"
+  (click)="openDropdown()"
+>
+  @switch (triggerStyle()) {
+    @case ('disc') {
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/>
+        <circle cx="4" cy="6" r="1.5" fill="currentColor" stroke="none"/>
+        <circle cx="4" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+        <circle cx="4" cy="18" r="1.5" fill="currentColor" stroke="none"/>
+      </svg>
+    }
+    @case ('circle') {
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/>
+        <circle cx="4" cy="6" r="1.5"/>
+        <circle cx="4" cy="12" r="1.5"/>
+        <circle cx="4" cy="18" r="1.5"/>
+      </svg>
+    }
+    @case ('square') {
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/>
+        <rect x="2.5" y="4.5" width="3" height="3" fill="currentColor" stroke="none"/>
+        <rect x="2.5" y="10.5" width="3" height="3" fill="currentColor" stroke="none"/>
+        <rect x="2.5" y="16.5" width="3" height="3" fill="currentColor" stroke="none"/>
+      </svg>
+    }
+  }
+  <svg class="chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+    <polyline points="6 9 12 15 18 9"/>
+  </svg>
+</button>
+
+<ng-template #panel>
+  <div class="bullet-panel" role="listbox" aria-label="Bullet list style">
+    @for (option of options; track option.style) {
+      <button
+        class="bullet-option"
+        type="button"
+        role="option"
+        [class.bullet-option--active]="isOptionActive(option)"
+        [title]="option.title"
+        (click)="selectStyle(option)"
+      >
+        @switch (option.style) {
+          @case ('disc') {
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/>
+              <circle cx="4" cy="6" r="1.5" fill="currentColor" stroke="none"/>
+              <circle cx="4" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+              <circle cx="4" cy="18" r="1.5" fill="currentColor" stroke="none"/>
+            </svg>
+          }
+          @case ('circle') {
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/>
+              <circle cx="4" cy="6" r="1.5"/>
+              <circle cx="4" cy="12" r="1.5"/>
+              <circle cx="4" cy="18" r="1.5"/>
+            </svg>
+          }
+          @case ('square') {
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/>
+              <rect x="2.5" y="4.5" width="3" height="3" fill="currentColor" stroke="none"/>
+              <rect x="2.5" y="10.5" width="3" height="3" fill="currentColor" stroke="none"/>
+              <rect x="2.5" y="16.5" width="3" height="3" fill="currentColor" stroke="none"/>
+            </svg>
+          }
+        }
+      </button>
+    }
+  </div>
+</ng-template>

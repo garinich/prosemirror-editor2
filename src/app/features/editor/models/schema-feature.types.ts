@@ -1,0 +1,15 @@
+export type SchemaFeatureName =
+  | 'underline'
+  | 'textColor'
+  | 'bgColor'
+  | 'fontSize'
+  | 'strikethrough'
+  | 'superscript'
+  | 'subscript'
+  | 'paragraphAttrs'
+  | 'headingAttrs'
+  | 'preformatted'
+  | 'addressBlock'
+  | 'pageBreak'
+  | 'placeholder'
+  | 'image';

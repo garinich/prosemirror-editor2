@@ -1,0 +1,203 @@
+.editor-wrapper {
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  &--readonly {
+    background: #f6f8fa;
+    cursor: default;
+  }
+}
+
+.editor-container {
+  position: relative;
+
+  ::ng-deep .ProseMirror {
+    padding: 12px 16px;
+    outline: none;
+    line-height: 1.6;
+    color: #1f2328;
+    overflow-y: auto;
+
+    p { margin: 0 0 0.75em; }
+    p:last-child { margin-bottom: 0; }
+
+    h1, h2, h3, h4, h5, h6 { font-weight: 600; margin: 0.8em 0 0.4em; line-height: 1.25; }
+    h1 { font-size: 2em; }
+    h2 { font-size: 1.5em; }
+    h3 { font-size: 1.17em; }
+    h4 { font-size: 1em; }
+    h5 { font-size: 0.83em; }
+    h6 { font-size: 0.67em; }
+
+    ul, ol { padding-left: 1.5em; margin: 0 0 0.75em; }
+    li { margin-bottom: 0.25em; }
+
+    blockquote {
+      border-left: 3px solid #0969da;
+      margin: 0 0 0.75em;
+      padding: 0.25em 0 0.25em 1em;
+      color: #57606a;
+    }
+
+    code {
+      background: #f0f2f4;
+      border-radius: 3px;
+      padding: 0.15em 0.4em;
+      font-size: 0.875em;
+      font-family: 'SFMono-Regular', Consolas, monospace;
+    }
+
+    pre {
+      overflow-x: auto;
+      margin: 0 0 0.75em;
+      white-space: nowrap;
+    }
+
+    p.mce-address {
+      position: relative;
+      border: 1px dotted red;
+      margin: 22px 0 0.75em;
+      padding: 4px;
+
+      &::after {
+        content: "Address Block";
+        position: absolute;
+        top: -18px;
+        left: 0px;
+        background: red;
+        font-size: 9pt;
+        color: white;
+        padding-left: 2px;
+        padding-right: 2px;
+      }
+    }
+
+    .image-resize-wrapper {
+      display: inline-block;
+      position: relative;
+      line-height: 0;
+
+      &--selected img {
+        outline: 2px solid #0969da;
+        outline-offset: 1px;
+      }
+
+      .image-resize-handle {
+        display: none;
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: #0969da;
+        border: 2px solid #fff;
+        border-radius: 2px;
+        z-index: 10;
+
+        &--nw { top: -5px;    left: -5px;   cursor: nw-resize; }
+        &--ne { top: -5px;    right: -5px;  cursor: ne-resize; }
+        &--sw { bottom: -5px; left: -5px;   cursor: sw-resize; }
+        &--se { bottom: -5px; right: -5px;  cursor: se-resize; }
+      }
+
+      &--selected .image-resize-handle {
+        display: block;
+      }
+    }
+
+    .editor-placeholder-chip {
+      display: inline-flex;
+      align-items: center;
+      background: #ffff00;
+      font-size: 0.85em;
+      font-weight: 500;
+      white-space: nowrap;
+      user-select: none;
+      cursor: default;
+      line-height: 1.6;
+      vertical-align: baseline;
+    }
+
+    p.mce-pagebreak {
+      position: relative;
+      margin: 16px 0;
+      padding: 0;
+      height: 1px;
+      font-size: 0;
+      line-height: 0;
+      border: none;
+      background: #d0d7de;
+      overflow: visible;
+      cursor: default;
+      user-select: none;
+
+      &.ProseMirror-selectednode {
+        outline: 2px solid #0969da;
+        outline-offset: 8px;
+        border-radius: 1px;
+      }
+
+      &::before {
+        content: '✂';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 14px;
+        line-height: 1;
+        color: #aaa;
+        background: #fff;
+        padding-right: 4px;
+      }
+
+      &::after {
+        content: 'PAGE BREAK';
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        background: #fff;
+        border: 1px solid #d0d7de;
+        padding: 3px 12px;
+        font-size: 12px;
+        height: 24px;
+        line-height: 16px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: #aaa;
+        white-space: nowrap;
+      }
+    }
+  }
+}
+
+// Fullscreen mode — triggered by the native Fullscreen API on the host element
+:host(:fullscreen),
+:host(:-webkit-full-screen) {
+  .editor-wrapper {
+    height: 100vh;
+    border-radius: 0;
+    border: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .editor-container {
+    flex: 1;
+    overflow-y: auto;
+
+    ::ng-deep .ProseMirror {
+      min-height: 100%;
+    }
+  }
+}
+
+.editor-placeholder {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  color: #8c959f;
+  pointer-events: none;
+  user-select: none;
+}

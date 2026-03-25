@@ -1,0 +1,11 @@
+@if (hasPlaceholderFeature()) {
+  <app-placeholder-dropdown />
+}
+<div class="editor-wrapper" [class.editor-wrapper--readonly]="disabled() || !(settings().editable ?? true)">
+  <app-toolbar [config]="resolvedMenu()" />
+  <div #editorContainer class="editor-container">
+    @if (isEmpty() && settings().placeholder) {
+      <span class="editor-placeholder">{{ settings().placeholder }}</span>
+    }
+  </div>
+</div>

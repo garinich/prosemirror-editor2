@@ -1,0 +1,116 @@
+<h2 mat-dialog-title>Insert / Edit Image</h2>
+
+<mat-dialog-content>
+  <mat-form-field appearance="outline" class="field">
+    <mat-label>Source</mat-label>
+    <input
+      matInput
+      type="url"
+      required
+      [value]="src()"
+      (input)="src.set($any($event.target).value)"
+      placeholder="https://example.com/image.png"
+    />
+    <mat-error>Source is required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="field">
+    <mat-label>Alternative description</mat-label>
+    <input matInput type="text" [value]="alt()" (input)="alt.set($any($event.target).value)" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="field">
+    <mat-label>Image title</mat-label>
+    <input matInput type="text" [value]="title()" (input)="title.set($any($event.target).value)" />
+  </mat-form-field>
+
+  <div class="row">
+    <mat-form-field appearance="outline" class="field field--grow">
+      <mat-label>Width</mat-label>
+      <input
+        matInput
+        type="number"
+        min="1"
+        [value]="width() ?? ''"
+        (input)="onWidthChange($any($event.target).value)"
+      />
+    </mat-form-field>
+
+    <button
+      type="button"
+      class="lock-btn"
+      [class.lock-btn--active]="locked()"
+      [title]="locked() ? 'Unlock aspect ratio' : 'Lock aspect ratio'"
+      (click)="toggleLock()"
+    >
+      @if (locked()) {
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      } @else {
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+        </svg>
+      }
+    </button>
+
+    <mat-form-field appearance="outline" class="field field--grow">
+      <mat-label>Height</mat-label>
+      <input
+        matInput
+        type="number"
+        min="1"
+        [value]="height() ?? ''"
+        (input)="onHeightChange($any($event.target).value)"
+      />
+    </mat-form-field>
+  </div>
+
+  <div class="row">
+    <mat-form-field appearance="outline" class="field field--grow">
+      <mat-label>Border width</mat-label>
+      <input
+        matInput
+        type="number"
+        min="0"
+        [value]="borderWidth() ?? ''"
+        (input)="onNumberChange(borderWidth.set.bind(borderWidth), $any($event.target).value)"
+      />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="field field--grow">
+      <mat-label>Border style</mat-label>
+      <mat-select [value]="borderStyle()" (valueChange)="borderStyle.set($event)">
+        <mat-option [value]="null">None</mat-option>
+        <mat-option value="solid">Solid</mat-option>
+        <mat-option value="dashed">Dashed</mat-option>
+        <mat-option value="dotted">Dotted</mat-option>
+        <mat-option value="double">Double</mat-option>
+        <mat-option value="groove">Groove</mat-option>
+        <mat-option value="ridge">Ridge</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Cancel</button>
+  <button mat-flat-button [disabled]="!canApply()" (click)="apply()">Apply</button>
+</mat-dialog-actions>
+
+<style>
+  .field { display: block; width: 100%; margin-bottom: 8px; }
+  .row { display: flex; align-items: center; gap: 8px; margin-bottom: 0; }
+  .row .field { margin-bottom: 8px; }
+  .field--grow { flex: 1; min-width: 0; }
+  .lock-btn {
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; margin-bottom: 22px; padding: 0;
+    border: 1px solid rgba(0,0,0,.38); border-radius: 4px; background: transparent;
+    cursor: pointer; color: rgba(0,0,0,.54); transition: color .2s, border-color .2s, background .2s;
+  }
+  .lock-btn:hover { background: rgba(0,0,0,.04); }
+  .lock-btn--active { color: var(--mat-sys-primary,#1976d2); border-color: var(--mat-sys-primary,#1976d2); }
+</style>

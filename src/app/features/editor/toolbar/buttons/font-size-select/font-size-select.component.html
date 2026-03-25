@@ -1,0 +1,28 @@
+<button
+  #trigger
+  class="select-trigger"
+  type="button"
+  [disabled]="disabled()"
+  (click)="openDropdown()"
+>
+  <span class="select-trigger__label">{{ activeLabel() }}</span>
+  <svg class="select-trigger__chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+    <polyline points="6 9 12 15 18 9"/>
+  </svg>
+</button>
+
+<ng-template #panel>
+  <div class="select-panel" role="listbox" aria-label="Font size">
+    @for (option of options; track option.size) {
+      <button
+        class="select-option"
+        type="button"
+        role="option"
+        [class.select-option--active]="isOptionActive(option)"
+        (click)="selectOption(option)"
+      >
+        <span class="select-option__preview">{{ option.label }}</span>
+      </button>
+    }
+  </div>
+</ng-template>

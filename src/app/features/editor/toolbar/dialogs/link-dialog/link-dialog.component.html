@@ -1,0 +1,60 @@
+<h2 mat-dialog-title>Insert / Edit Link</h2>
+
+<mat-dialog-content>
+  <mat-form-field appearance="outline" class="field">
+    <mat-label>Text to display</mat-label>
+    <input
+      matInput
+      type="text"
+      required
+      [value]="text()"
+      (input)="text.set($any($event.target).value)"
+      placeholder="Link text"
+    />
+    <mat-error>Text to display is required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="field">
+    <mat-label>URL</mat-label>
+    <input
+      matInput
+      type="url"
+      required
+      [value]="href()"
+      (input)="href.set($any($event.target).value)"
+      placeholder="https://example.com"
+    />
+    <mat-error>URL is required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="field">
+    <mat-label>Title</mat-label>
+    <input
+      matInput
+      type="text"
+      [value]="title()"
+      (input)="title.set($any($event.target).value)"
+    />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="field">
+    <mat-label>Open link in…</mat-label>
+    <mat-select [value]="target()" (valueChange)="target.set($event)">
+      <mat-option value="_blank">New window</mat-option>
+      <mat-option value="_self">Current window</mat-option>
+    </mat-select>
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Cancel</button>
+  <button mat-flat-button [disabled]="!canApply()" (click)="apply()">Apply</button>
+</mat-dialog-actions>
+
+<style>
+  .field {
+    display: block;
+    width: 100%;
+    margin-bottom: 8px;
+  }
+</style>

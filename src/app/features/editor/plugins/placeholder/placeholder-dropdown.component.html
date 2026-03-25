@@ -1,0 +1,21 @@
+@if (service.active()) {
+  <div
+    class="dropdown"
+    role="listbox"
+    [style.left]="left()"
+    [style.top]="top()"
+  >
+    @for (item of service.filteredItems(); track item; let idx = $index) {
+      <div
+        class="dropdown__item"
+        role="option"
+        [class.dropdown__item--active]="idx === service.selectedIndex()"
+        [attr.aria-selected]="idx === service.selectedIndex()"
+        (mouseover)="onMouseover(idx)"
+        (mousedown)="onMousedown($event, item)"
+      >
+        {{ item }}
+      </div>
+    }
+  </div>
+}

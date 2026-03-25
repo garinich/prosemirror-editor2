@@ -1,0 +1,259 @@
+<nav class="toolbar" aria-label="Editor toolbar">
+  @for (group of config(); track $index) {
+    <div class="toolbar-group">
+      @for (btn of group; track btn) {
+        @switch (btn) {
+
+          @case ('undo') {
+            <button class="btn" type="button" title="Undo (Ctrl+Z)"
+              [disabled]="disabled() || !canUndo()" (click)="execUndo()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
+              </svg>
+            </button>
+          }
+
+          @case ('redo') {
+            <button class="btn" type="button" title="Redo (Ctrl+Y)"
+              [disabled]="disabled() || !canRedo()" (click)="execRedo()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>
+              </svg>
+            </button>
+          }
+
+          @case ('fullscreen') {
+            <app-fullscreen-button />
+          }
+
+          @case ('sourceCode') {
+            <app-source-code-button />
+          }
+
+          @case ('blockType') {
+            <app-block-type-select />
+          }
+
+          @case ('fontSize') {
+            <app-font-size-select />
+          }
+
+          @case ('bold') {
+            <button class="btn" type="button" title="Bold (Ctrl+B)"
+              [class.btn--active]="isBoldActive()" [disabled]="disabled()" (click)="execBold()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/><path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/>
+              </svg>
+            </button>
+          }
+
+          @case ('italic') {
+            <button class="btn" type="button" title="Italic (Ctrl+I)"
+              [class.btn--active]="isItalicActive()" [disabled]="disabled()" (click)="execItalic()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="4" x2="10" y2="4"/><line x1="14" y1="20" x2="5" y2="20"/><line x1="15" y1="4" x2="9" y2="20"/>
+              </svg>
+            </button>
+          }
+
+          @case ('underline') {
+            <button class="btn" type="button" title="Underline (Ctrl+U)"
+              [class.btn--active]="isUnderlineActive()" [disabled]="disabled()" (click)="execUnderline()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 3v7a6 6 0 0 0 6 6 6 6 0 0 0 6-6V3"/><line x1="4" y1="21" x2="20" y2="21"/>
+              </svg>
+            </button>
+          }
+
+          @case ('strikethrough') {
+            <button class="btn" type="button" title="Strikethrough"
+              [class.btn--active]="isStrikeActive()" [disabled]="disabled()" (click)="execStrike()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.3 4.9c-2.3-.6-4.4-1-6.2-.9-2.7 0-5.3.7-5.3 3.6 0 1.5 1.8 3.3 6 3.9h.9"/><path d="M21 12H3"/><path d="M7 17c.9 2.5 3.4 3 5.7 3 3.7 0 6.3-1.7 6.3-4.7 0-1.2-.5-2.3-1.4-3"/>
+              </svg>
+            </button>
+          }
+
+          @case ('superscript') {
+            <button class="btn" type="button" title="Superscript"
+              [class.btn--active]="isSuperActive()" [disabled]="disabled()" (click)="execSuper()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m4 19 8-8"/><path d="m12 19-8-8"/><path d="M20 12h-4c0-1.5.442-2 1.5-2.5S20 8.334 20 7.002c0-.472-.17-.93-.484-1.29a2.105 2.105 0 0 0-2.617-.436c-.42.239-.738.614-.899 1.06"/>
+              </svg>
+            </button>
+          }
+
+          @case ('subscript') {
+            <button class="btn" type="button" title="Subscript"
+              [class.btn--active]="isSubActive()" [disabled]="disabled()" (click)="execSub()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m4 5 8 8"/><path d="m12 5-8 8"/><path d="M20 19h-4c0-1.5.442-2 1.5-2.5S20 15.334 20 14.002c0-.472-.17-.93-.484-1.29a2.105 2.105 0 0 0-2.617-.436c-.42.239-.738.614-.899 1.06"/>
+              </svg>
+            </button>
+          }
+
+          @case ('textColor') {
+            <app-color-button markName="textColor">
+              <svg colorIcon width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 20h16"/><path d="m6 16 6-12 6 12"/><path d="M8 12h8"/>
+              </svg>
+            </app-color-button>
+          }
+
+          @case ('bgColor') {
+            <app-color-button markName="bgColor">
+              <svg colorIcon width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m1 20 4-4 12.5-12.5a2.121 2.121 0 0 1 3 3L8 19l-7 1z"/><path d="m15.5 7.5 3 3"/><path d="M3 20h18"/>
+              </svg>
+            </app-color-button>
+          }
+
+          @case ('inlineCode') {
+            <button class="btn" type="button" title="Inline Code"
+              [class.btn--active]="isCodeActive()" [disabled]="disabled()" (click)="execInlineCode()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+              </svg>
+            </button>
+          }
+
+          @case ('blockquote') {
+            <button class="btn" type="button" title="Blockquote"
+              [class.btn--active]="isBlockquoteActive()" [disabled]="disabled()" (click)="execBlockquote()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/>
+                <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/>
+              </svg>
+            </button>
+          }
+
+          @case ('clearFormatting') {
+            <button class="btn" type="button" title="Clear Formatting"
+              [disabled]="isClearDisabled()" (click)="execClearFormatting()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7V4h16v3"/><path d="M5 20h6"/><path d="M13 4 6 20"/>
+                <path d="m17 17 5 5"/><path d="m22 17-5 5"/>
+              </svg>
+            </button>
+          }
+
+          @case ('alignLeft') {
+            <button class="btn" type="button" title="Align Left"
+              [class.btn--active]="isAlignLeftActive()" [disabled]="disabled()" (click)="execAlign('left')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="21" y1="6" x2="3" y2="6"/><line x1="15" y1="12" x2="3" y2="12"/><line x1="17" y1="18" x2="3" y2="18"/>
+              </svg>
+            </button>
+          }
+
+          @case ('alignCenter') {
+            <button class="btn" type="button" title="Align Center"
+              [class.btn--active]="isAlignCenterActive()" [disabled]="disabled()" (click)="execAlign('center')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="21" y1="6" x2="3" y2="6"/><line x1="17" y1="12" x2="7" y2="12"/><line x1="19" y1="18" x2="5" y2="18"/>
+              </svg>
+            </button>
+          }
+
+          @case ('alignRight') {
+            <button class="btn" type="button" title="Align Right"
+              [class.btn--active]="isAlignRightActive()" [disabled]="disabled()" (click)="execAlign('right')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="12" x2="9" y2="12"/><line x1="21" y1="18" x2="7" y2="18"/>
+              </svg>
+            </button>
+          }
+
+          @case ('alignJustify') {
+            <button class="btn" type="button" title="Justify"
+              [class.btn--active]="isAlignJustifyActive()" [disabled]="disabled()" (click)="execAlign('justify')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="12" x2="3" y2="12"/><line x1="21" y1="18" x2="3" y2="18"/>
+              </svg>
+            </button>
+          }
+
+          @case ('increaseIndent') {
+            <button class="btn" type="button" title="Increase Indent"
+              [disabled]="disabled()" (click)="execIndent(true)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 8 7 12 3 16"/>
+                <line x1="21" y1="12" x2="11" y2="12"/><line x1="21" y1="6" x2="11" y2="6"/><line x1="21" y1="18" x2="11" y2="18"/>
+              </svg>
+            </button>
+          }
+
+          @case ('decreaseIndent') {
+            <button class="btn" type="button" title="Decrease Indent"
+              [disabled]="disabled()" (click)="execIndent(false)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="7 8 3 12 7 16"/>
+                <line x1="21" y1="12" x2="11" y2="12"/><line x1="21" y1="6" x2="11" y2="6"/><line x1="21" y1="18" x2="11" y2="18"/>
+              </svg>
+            </button>
+          }
+
+          @case ('bulletList') {
+            <app-bullet-list-button />
+          }
+
+          @case ('orderedList') {
+            <app-ordered-list-button />
+          }
+
+          @case ('link') {
+            <app-link-button />
+          }
+
+          @case ('image') {
+            <app-image-button />
+          }
+
+          @case ('pageBreak') {
+            <button class="btn" type="button" title="Page Break"
+              [disabled]="disabled()" (click)="execPageBreak()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="2" width="16" height="9" rx="1"/>
+                <line x1="4" y1="13" x2="20" y2="13" stroke-dasharray="3 2"/>
+                <rect x="4" y="15" width="16" height="7" rx="1" opacity="0.5"/>
+              </svg>
+            </button>
+          }
+
+          @case ('addressBlock') {
+            <button class="btn" type="button" title="Address Block"
+              [class.btn--active]="isAddressActive()" [disabled]="disabled()" (click)="execAddressBlock()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="18" rx="2"/>
+                <line x1="6" y1="9" x2="12" y2="9"/><line x1="6" y1="13" x2="16" y2="13"/><line x1="6" y1="17" x2="14" y2="17"/>
+              </svg>
+            </button>
+          }
+
+          @case ('horizontalRule') {
+            <button class="btn" type="button" title="Horizontal Line"
+              [disabled]="disabled()" (click)="execHorizontalRule()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="6" x2="21" y2="6" stroke-width="1.5" opacity="0.5"/>
+                <line x1="3" y1="12" x2="21" y2="12" stroke-width="2.5"/>
+                <line x1="3" y1="18" x2="21" y2="18" stroke-width="1.5" opacity="0.5"/>
+              </svg>
+            </button>
+          }
+
+          @case ('placeholder') {
+            <app-placeholders-button />
+          }
+
+          @case ('separator') {
+            <span class="toolbar-separator"></span>
+          }
+
+        }
+      }
+    </div>
+    @if (!$last) {
+      <span class="toolbar-group-divider"></span>
+    }
+  }
+</nav>

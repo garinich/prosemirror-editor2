@@ -1,0 +1,57 @@
+<input
+  #colorInput
+  type="color"
+  class="color-native-input"
+  (change)="onCustomColorChange($any($event.target).value)"
+/>
+
+<button
+  #trigger
+  class="btn btn--color"
+  type="button"
+  title="Color"
+  [disabled]="disabled()"
+  (click)="openDropdown()"
+>
+  <span class="color-icon">
+    <ng-content select="[colorIcon]" />
+    <span
+      class="color-bar"
+      [style.background]="activeColor() ?? 'transparent'"
+      [class.color-bar--empty]="!activeColor()"
+    ></span>
+  </span>
+  <svg class="chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+    <polyline points="6 9 12 15 18 9"/>
+  </svg>
+</button>
+
+<ng-template #panel>
+  <div class="color-panel" role="dialog" aria-label="Color picker">
+    <div class="color-grid">
+      @for (color of colors; track color.value) {
+        <button
+          class="swatch"
+          type="button"
+          [style.background]="color.value"
+          [class.swatch--active]="activeColor()?.toLowerCase() === color.value.toLowerCase()"
+          [matTooltip]="color.name"
+          matTooltipPosition="above"
+          (click)="applyColor(color.value)"
+        ></button>
+      }
+    </div>
+    <div class="color-panel__footer">
+      <button class="color-action" type="button" (click)="removeColor()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e03131" stroke-width="2.5">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+        Remove color
+      </button>
+      <button class="color-action" type="button" (click)="openCustomColor()">
+        <span class="custom-color-swatch" [style.background]="customColor()"></span>
+        Custom color
+      </button>
+    </div>
+  </div>
+</ng-template>
